@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "bash 别名",
+    "description": "注册一个名为 bash 的工具，把调用原样转发给 dsh-ops 的 ops_bash。模型叫错工具名时不再报 unknown tool \"bash\"。"
+  }
+}
