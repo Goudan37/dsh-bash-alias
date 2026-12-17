@@ -1,6 +1,6 @@
 # dsh-bash-alias
 
-> DeepSeek Harness（DSH）里，模型调用 `bash` 报 **`Error: unknown tool "bash"`** 时的解决方案：安装本插件后，`bash` 会自动转发到 `dsh-ops` 的 `ops_bash`。
+> DeepSeek Harness（DSH）里，模型调用 `bash` / `read` / `glob` / `grep` 报 **`Error: unknown tool`** 时的解决方案：安装本插件后，这些名字会自动转发到 `dsh-ops` 的 `ops_bash` / `ops_inspect_local_file` / `ops_glob` / `ops_grep`，并可在插件详情页的设置面板里选择是否隐藏原生 `read`/`glob`/`grep`。
 
 ## 关键字 / Keywords
 
@@ -65,11 +65,21 @@ dsh plugin --profile desktop add github:<你的GitHub用户名>/dsh-bash-alias
 
 ## 行为 Behavior
 
-- 注册名为 `bash` 的工具，参数表与 `ops_bash` 一致：`command` / `description` / `script_path` / `workdir` / `timeoutMs` / `graceMs` / `includeDiagnostics` / `run_in_background` / `sandbox_permissions` / `justification`。
-- 每次调用经 `tools.execute()` 转发到 `ops_bash`，**审批、沙箱、guard、超时、结果渲染原样走 `ops_bash` 的管线**。
-- 缺少 `description` 时自动补 `Run bash command via ops_bash`。
-- 当前会话没有 `ops_bash`（如 `dsh-ops` 未启用）时，返回可读错误，不静默成功。
-- 不修改、不隐藏、不替换 `ops_bash`；两个名字并存，`ops_bash` 仍可直接调用。
+- 注册四个别名工具，分别转发到 dsh-ops：
+
+  | 别名 | 转发到 |
+  |---|---|
+  | `bash` | `ops_bash` |
+  | `read` | `ops_inspect_local_file` |
+  | `glob` | `ops_glob` |
+  | `grep` | `ops_grep` |
+
+- 每次调用经 `tools.execute()` 转发，**审批、沙箱、guard、超时、结果渲染原样走对应 OPS 工具的管线**。
+- 参数名映射：`read` 原生用 `file_path`，转发时自动改成 OPS 的 `path`。
+- 当前会话没有目标 OPS 工具（如 `dsh-ops` 未启用）时，返回可读错误，不静默成功。
+- **隐藏原生工具**：默认隐藏 `read` / `glob` / `grep`（OPS 当主）。在插件详情页的**设置面板**里可逐项开关，保存后由 `tools.restrict({ deny })` 立即生效。也可以改 `cordis.patch.yml` 的 `config.hideOfficial`（`true` 全隐藏 / `false` 全不隐藏 / 数组按名）。
+- 两种状态都不报 unknown tool：隐藏开时模型叫 `read` 由别名接住；隐藏关时原生工具与别名并存。
+- 不修改、不替换 `dsh-ops` 本身；`ops_*` 名字仍可直接调用。
 
 ## 安装 / 卸载
 
@@ -90,7 +100,9 @@ node test-mock.mjs
 
 | 文件 | 作用 |
 |---|---|
-| `index.js` | 插件入口：注册 `bash` 工具，转发到 `ops_bash` |
+| `index.js` | 插件入口：注册四个别名并转发；按 `hideOfficial` 隐藏原生工具 |
+| `server.js` | 设置页后端：`/plugins/dsh-bash-alias/config` 读写 |
+| `client.js` | 设置页面板（`plugins.detail.section` 插槽） |
 | `cordis.patch.yml` | bundle patch：插入 `bash-alias` 行 |
 | `package.json` | DSH bundle 清单 |
 | `locale/zh.json`、`locale/en.json` | 插件市场显示标题与描述 |

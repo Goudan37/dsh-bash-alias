@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "bash alias",
-    "description": "Registers a bash tool that forwards calls verbatim to dsh-ops ops_bash, so a misnamed call no longer fails with unknown tool \"bash\"."
+    "title": "bash alias / OPS takeover",
+    "description": "Forwards the familiar bash / read / glob / grep names to dsh-ops tools (ops_bash, ops_inspect_local_file, ops_glob, ops_grep) and lets you hide the official read / glob / grep from the plugin settings page."
   }
 }

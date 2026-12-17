@@ -1,8 +1,13 @@
 # dsh-bash-alias — bundle patch
 #
-# 一个 Host 行：注册名为 bash 的工具，转发到当前会话里已挂载的 ops_bash。
-# 只作为别名存在，不替换也不隐藏 dsh-ops 发布的 ops_bash。
+# 一个 Host 行：
+#   1) 注册别名工具 bash / read / glob / grep，转发到 dsh-ops 的 ops_* 工具；
+#   2) 按 hideOfficial 隐藏官方 read / glob / grep（默认全部隐藏，OPS 当主），
+#      可在插件详情页的设置面板里改。
 - insert:
     - id: bash-alias
       name: dsh-bash-alias
-      config: {}
+      config:
+        # 隐藏哪些官方工具（数组，真值全隐藏，false 全不隐藏）。
+        # 默认 ["read","glob","grep"]。改完由服务器 restrict 立即生效。
+        hideOfficial: [read, glob, grep]

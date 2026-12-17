@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "bash 别名",
-    "description": "注册一个名为 bash 的工具，把调用原样转发给 dsh-ops 的 ops_bash。模型叫错工具名时不再报 unknown tool \"bash\"。"
+    "title": "bash 别名 / OPS 工具接管",
+    "description": "把模型习惯叫的 bash / read / glob / grep 转发到 dsh-ops 的 ops_* 工具，并可在插件设置里选择隐藏原生 read / glob / grep。"
   }
 }
