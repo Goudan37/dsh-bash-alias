@@ -1,0 +1,8 @@
+# dsh-bash-alias — bundle patch
+#
+# 一个 Host 行：注册名为 bash 的工具，转发到当前会话里已挂载的 ops_bash。
+# 只作为别名存在，不替换也不隐藏 dsh-ops 发布的 ops_bash。
+- insert:
+    - id: bash-alias
+      name: dsh-bash-alias
+      config: {}
