@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "bash alias",
+    "description": "Registers a bash tool that forwards calls verbatim to dsh-ops ops_bash, so a misnamed call no longer fails with unknown tool \"bash\"."
+  }
+}
