@@ -1,0 +1,42 @@
+{
+  "name": "dsh-bash-alias",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Fix DeepSeek Harness 'Error: unknown tool \"bash\"' — a bash alias that forwards calls to dsh-ops ops_bash.",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dsh-ops",
+    "ops_bash",
+    "bash",
+    "bash-alias",
+    "unknown-tool",
+    "tool-not-found",
+    "UNKNOWN_TOOL",
+    "ToolNotFoundError",
+    "error-unknown-tool-bash"
+  ],
+  "license": "MIT",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
